@@ -1,0 +1,24 @@
+{
+  "name": "Scaffold",
+  "version": "1.0.0",
+  "description": "Mathematical Proof Editor with Lean 4 conversion (Tauri v2)",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "keywords": [
+    "proof",
+    "lean4",
+    "mathematics",
+    "formal-verification",
+    "tauri"
+  ],
+  "author": "Matthew Pine",
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {}
+}

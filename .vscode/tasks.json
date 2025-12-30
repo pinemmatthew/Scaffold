@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Tauri Dev",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Tauri Build",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "build"],
+      "group": "build"
+    }
+  ]
+}
+```
+
+---
+
+## **COMPLETE DIRECTORY STRUCTURE WITH CONFIG FILES**
+
+After creating all files, your structure should look like this:
+```
+proof-editor-tauri/
+├── package.json                    ✅ CREATE THIS
+├── .gitignore                      ✅ CREATE THIS
+├── README.md                       ✅ CREATE THIS
+├── check-prerequisites.sh          ✅ CREATE THIS
+├── dev.sh                          ✅ CREATE THIS
+├── build.sh                        ✅ CREATE THIS
+│
+├── .vscode/                        ✅ CREATE THIS (optional)
+│   ├── settings.json
+│   └── tasks.json
+│
+├── src/                            (Frontend code - already created)
+│   ├── index.html
+│   ├── styles/
+│   ├── core/
+│   ├── ui/
+│   └── utils/
+│
+└── src-tauri/                      (Backend code)
+    ├── Cargo.toml                  ✅ CREATE THIS
+    ├── build.rs                    ✅ CREATE THIS
+    ├── tauri.conf.json             ✅ CREATE THIS
+    ├── .env.example                ✅ CREATE THIS
+    │
+    ├── .cargo/                     ✅ CREATE THIS
+    │   └── config.toml
+    │
+    ├── icons/                      (Create placeholder icons)
+    │   ├── 32x32.png
+    │   ├── 128x128.png
+    │   ├── 128x128@2x.png
+    │   ├── icon.icns
+    │   └── icon.ico
+    │
+    └── src/                        (Rust source - already created)
+        ├── main.rs
+        ├── commands/
+        └── lean/
