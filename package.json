@@ -20,5 +20,7 @@
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "split.js": "^1.6.5"
+  }
 }

@@ -1,5 +1,7 @@
 // app.js - Canonical wiring only (NO new logic)
 
+import Split from 'split.js';
+
 let invoke;
 
 async function waitForTauri() {
@@ -46,6 +48,26 @@ async function initApp() {
 }
 
 function setupTitlebar() {
+    // VERIFICATION LOGS - Remove after confirming IDs work
+    console.log("=== ID VERIFICATION ===");
+    console.log("englishInput?", !!document.getElementById('englishInput'));
+    console.log("leanOutput?", !!document.getElementById('leanOutput'));
+    console.log("validateCheck?", !!document.getElementById('validateCheck'));
+    console.log("themeBtn?", !!document.getElementById('themeBtn'));
+    console.log("generateBtn?", !!document.getElementById('generateBtn'));
+    console.log("clearBtn?", !!document.getElementById('clearBtn'));
+    console.log("saveBtn?", !!document.getElementById('saveBtn'));
+    console.log("symbolsBtn?", !!document.getElementById('symbolsBtn'));
+    console.log("templatesBtn?", !!document.getElementById('templatesBtn'));
+    console.log("symbolSidebar?", !!document.getElementById('symbolSidebar'));
+    console.log("templateSidebar?", !!document.getElementById('templateSidebar'));
+    console.log("structureDrawer?", !!document.getElementById('structureDrawer'));
+    console.log("historyDrawer?", !!document.getElementById('historyDrawer'));
+    console.log("validationDrawer?", !!document.getElementById('validationDrawer'));
+    console.log("englishPane?", !!document.getElementById('englishPane'));
+    console.log("leanPane?", !!document.getElementById('leanPane'));
+    console.log("======================");
+    
     document.getElementById('generateBtn').addEventListener('click', handleGenerate);
     document.getElementById('clearBtn').addEventListener('click', handleClear);
     document.getElementById('saveBtn').addEventListener('click', handleSave);
@@ -126,15 +148,21 @@ function toggleDrawer(drawerId) {
 }
 
 function setupSplitView() {
-    if (typeof Split !== 'undefined') {
-        Split(['#englishPane', '#leanPane'], {
-            sizes: [50, 50],
-            minSize: 200,
-            gutterSize: 8,
-            cursor: 'col-resize'
-        });
-        console.log('Split.js initialized on .pane elements');
+    const a = document.getElementById('englishPane');
+    const b = document.getElementById('leanPane');
+    
+    if (!a || !b) {
+        console.warn('Split panes not found');
+        return;
     }
+    
+    Split(['#englishPane', '#leanPane'], {
+        sizes: [55, 45],
+        minSize: 240,
+        gutterSize: 8,
+        cursor: 'col-resize'
+    });
+    console.log('Split.js initialized');
 }
 
 function setupTheme() {
@@ -256,7 +284,10 @@ async function handleSave() {
     }
 }
 
-initApp().catch(error => {
-    console.error('Failed to initialize:', error);
-    alert('Failed to initialize: ' + error);
+// Wait for DOM to be ready
+window.addEventListener('DOMContentLoaded', () => {
+    initApp().catch(error => {
+        console.error('Failed to initialize:', error);
+        alert('Failed to initialize: ' + error);
+    });
 });
